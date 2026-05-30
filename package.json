@@ -1,0 +1,56 @@
+{
+  "name": "voice-chatroom-client",
+  "version": "1.0.0",
+  "description": "语音聊天室客户端 - 支持 RTMP/WebRTC 语音流推送",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:main\"",
+    "dev:renderer": "vite --port 5173",
+    "dev:main": "tsc -p tsconfig.main.json && electron .",
+    "build": "npm run build:renderer && npm run build:main",
+    "build:renderer": "vite build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "package": "npm run build && electron-builder",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "eventemitter3": "^5.0.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0",
+    "uuid": "^9.0.1",
+    "ws": "^8.14.2",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.39",
+    "@types/react-dom": "^18.2.17",
+    "@types/uuid": "^9.0.7",
+    "@types/ws": "^8.5.10",
+    "@vitejs/plugin-react": "^4.2.0",
+    "concurrently": "^8.2.2",
+    "electron": "^27.1.0",
+    "flv.js": "^1.6.2",
+    "typescript": "^5.3.2",
+    "vite": "^5.0.4"
+  },
+  "build": {
+    "appId": "com.voiceroom.client",
+    "productName": "语音聊天室",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
