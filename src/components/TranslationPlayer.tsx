@@ -145,9 +145,11 @@ export const TranslationPlayer: React.FC<TranslationPlayerProps> = ({
       hasVideo: false,
       enableWorker: false,
       enableStashBuffer: true,
-      stashInitialSize: 256,
+      stashInitialSize: 384,
       fixAudioTimestampGap: false,
-      lazyLoad: false,
+      lazyLoad: true,
+      autoCleanupSourceBuffer: true,
+      autoCleanupMinBackwardDuration: 3,
     });
     console.log(`[${logTime()}] [TranslationPlayer] flv player created`);
 
